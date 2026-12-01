@@ -83,9 +83,9 @@ def generate_trials( n_trials,n_t = 75):
     #cohs = np.hstack((-10 ** np.linspace(0, -2, n_coh), 10 ** np.linspace(-2, 0, n_coh)))
     cohs = [-1.    , -0.25  , -0.125 , -0.0625,  0.    ,  0.0625,  0.125 ,
         0.25  ,  1.]
-    stim_on= int(round(n_t * .4))
+    stim_on= int(round(n_t * .25))
     stim_off= int(round(n_t))
-    dec_on= int(round(n_t * .75))
+    dec_on= int(round(n_t * .25))
     dec_off= int(round(n_t))
 
 

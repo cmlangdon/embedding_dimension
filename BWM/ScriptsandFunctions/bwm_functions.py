@@ -732,7 +732,16 @@ def plot_raster(eid1, eid2=None, directory_path='../Data2', start_time=None, end
             XI, YI = np.meshgrid(np.linspace(x_min, x_max, 100), np.linspace(y_min, y_max, 100))
             
             try:
-                rbf = Rbf(embedding[:, 0], embedding[:, 1], density_norm, function='multiquadric', smooth=1)
+                # Add zero-valued anchor points at the grid boundaries to bias RBF toward zero in no-data regions
+                anchors_x = np.array([x_min, x_min, x_max, x_max])
+                anchors_y = np.array([y_min, y_max, y_min, y_max])
+                anchors_z = np.zeros(4)
+
+                rbf_x = np.concatenate([embedding[:, 0], anchors_x])
+                rbf_y = np.concatenate([embedding[:, 1], anchors_y])
+                rbf_z = np.concatenate([density_norm, anchors_z])
+
+                rbf = Rbf(rbf_x, rbf_y, rbf_z, function='multiquadric', smooth=1)
                 ZI = rbf(XI, YI)
                 # Overlay densmap projection in gray
                 ax_density.scatter(embedding[:, 0], embedding[:, 1], c='gray', s=1, alpha=0.5, zorder=1)
